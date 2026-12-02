@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FIREFLY MOON — Refill the Moon</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="c"></canvas>
+<div id="hud" class="hidden">
+  <div id="bank"><div id="glow">0</div><div id="glowlbl">glow</div><div id="lps">+0 /s</div><div id="cv">0 per firefly</div></div>
+  <div id="moonbar"><div id="phasename">New Moon</div>
+    <div id="bar"><div id="barfill"></div><div id="bartext">0 / 30</div></div>
+    <button id="offer" class="btn">Offer to the Moon</button></div>
+  <div id="buffs"></div>
+  <div id="corner"><button id="b-set" class="ic" title="Settings (Esc)">⚙</button><button id="b-mute" class="ic" title="Mute (M)">♪</button><button id="b-full" class="ic" title="Fullscreen (F)">⛶</button></div>
+</div>
+<div id="panel" class="hidden">
+  <div id="tabs"><button data-t="helpers" class="tab on">Helpers</button><button data-t="jar" class="tab">Jar</button><button data-t="stars" class="tab">Stars</button><button data-t="feats" class="tab">Feats</button><button data-t="stats" class="tab">Stats</button></div>
+  <div id="amt"><span>Buy</span><button data-a="1" class="am on">×1</button><button data-a="10" class="am">×10</button><button data-a="max" class="am">Max</button></div>
+  <div id="list"></div>
+</div>
+<div id="toasts"></div>
+<div id="title" class="ov">
+  <div class="tbox"><h1>FIREFLY MOON</h1><p class="sub">The Moon ran out of light. Refill it, one firefly at a time.</p>
+  <div class="menu"><button id="t-cont" class="btn big">Continue</button><button id="t-new" class="btn big">New Night</button><button id="t-set" class="btn">Settings</button><button id="t-cred" class="btn">Credits</button><button id="t-quit" class="btn">Quit</button></div>
+  <p class="hint">Move your net over fireflies to catch them. Everything you see and hear is made in code.</p></div>
+</div>
+<div id="modal" class="ov hidden"><div class="mbox" id="mbox"></div></div>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body></html>
