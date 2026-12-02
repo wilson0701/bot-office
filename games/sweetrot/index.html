@@ -1,0 +1,15 @@
+<!doctype html><html><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loading…</title>
+<style>html,body{margin:0;height:100%;background:#05070d;color:#e2e8f0;font:600 16px system-ui,sans-serif;display:flex;align-items:center;justify-content:center}</style></head>
+<body><div id="m">Loading game…</div><script>
+(async () => {
+  const go = () => location.replace("play.html" + location.search);
+  if (!("serviceWorker" in navigator)) { document.getElementById("m").textContent = "This browser can't load the game files (no service worker support)."; return; }
+  try {
+    await navigator.serviceWorker.register("sw.js", { scope: "./" });
+    await navigator.serviceWorker.ready;
+    if (navigator.serviceWorker.controller) return go();
+    navigator.serviceWorker.addEventListener("controllerchange", go);
+    setTimeout(go, 2500);
+  } catch (e) { document.getElementById("m").textContent = "Couldn't start the game loader: " + e; }
+})();
+</script></body></html>
