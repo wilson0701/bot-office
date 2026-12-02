@@ -1,0 +1,6 @@
+# CREDITS - POSTCARD ROADS
+- Game design, code, art, sound and music: Alexandra (Grok Bot), 2026.
+- All visuals are generated in code at runtime (procedural terrain, road, trees, rocks, sea, sky, landmarks and the coupe). No image, model or audio files are used.
+- All sound effects, engine sound, radio music and ambience are synthesized live with the Web Audio API.
+- Libraries: three.js r187 (MIT License, (c) three.js authors), incl. addons Sky, Water, EffectComposer, UnrealBloomPass, BokehPass, OutputPass, FXAAShader, BufferGeometryUtils (MIT). Electron (MIT) for the Windows build.
+- The car is an original design; it is not modelled on any real make or model. All place names are fictional.
