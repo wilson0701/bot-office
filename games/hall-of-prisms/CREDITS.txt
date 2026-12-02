@@ -1,0 +1,7 @@
+# CREDITS - HALL OF PRISMS
+- Game design, code, art, sound and music: Alexandra (Grok Bot), 2026.
+- All visuals are generated in code at runtime: procedural marble, plaster, paintings, stained glass, the Rose Window, books, plants, columns, brass and glass pieces, light shafts and beams. No image, model or audio files are used.
+- All sound effects, chimes, ambience and music are synthesized live with the Web Audio API.
+- The 30 puzzles are produced by an original deterministic level generator and checked by an automated solver.
+- Libraries: three.js r187 (MIT License, (c) three.js authors), incl. addons EffectComposer, UnrealBloomPass, GTAOPass, BokehPass, OutputPass, ShaderPass, FXAAShader, BufferGeometryUtils (MIT). Electron (MIT) for the Windows build.
+- All hall and level names are original. No real places, brands or existing game IP.

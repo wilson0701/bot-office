@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><title>HALL OF PRISMS</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><style>
+#title h1{font-family:Georgia,"Times New Roman",serif;font-weight:400}#title h1 b{font-weight:700}
+.bar{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:8px;display:flex;gap:6px;pointer-events:auto}.bar button{padding:7px 12px;font-size:14px}
+#tip{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);padding:9px 18px;font-size:14px;max-width:min(720px,90vw);text-align:center}
+#hallcard{position:fixed;top:22%;left:50%;transform:translateX(-50%);text-align:center;transition:opacity .9s;pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+#hallcard h2{font-family:Georgia,serif;font-size:52px;font-weight:400;letter-spacing:.1em;margin:4px 0}#hallcard .k,#done .k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ac)}
+#done{position:fixed;right:5vw;top:50%;transform:translateY(-50%);width:320px;padding:20px 22px;pointer-events:auto}#done h2{font-family:Georgia,serif;font-weight:400;margin:4px 0}
+#done .st{font-size:38px;color:var(--ac);letter-spacing:.1em}#done .st i,.lv i{color:rgba(255,255,255,.16);font-style:normal}#done .row,#ending .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lv button{text-align:left;display:flex;flex-direction:column;gap:2px;font-size:13px}.lv button span{color:var(--ac)}.lv button.cur{border-color:var(--ac)}
+.modal h3{font-family:Georgia,serif;font-weight:400;margin:16px 0 8px;color:var(--ac2)}#ending h1{font-family:Georgia,serif}
+</style></head>
+<body><div id="view"></div>
+<div id="hud" class="hidden">
+  <div class="hud-tl panel"><span id="h-hall"></span><span id="h-lvl"></span></div>
+  <div class="hud-tr panel"><div id="h-stars"></div><div class="mini" id="h-moves"></div><div class="mini" id="h-lit"></div></div>
+  <div id="tip" class="panel hidden"></div>
+  <div class="bar panel"><button id="b-undo" title="Z">Undo</button><button id="b-reset" title="R">Reset</button><button id="b-hint" title="H">Hint</button><button id="b-lv" title="L">Levels</button><button id="b-help">?</button><button id="b-menu" title="Esc">Settings</button></div>
+</div>
+<div id="hallcard" class="hidden"></div><div id="done" class="panel hidden"></div>
+<div id="title"><h1>HALL OF<br><b>PRISMS</b></h1><div class="sub">Bend, split and colour the light. Thirty rooms of marble, brass and glass.</div>
+  <div class="menu"><button class="pri" id="t-cont">Continue</button><button id="t-new">Begin</button><button id="t-lv">Levels</button><button id="t-set">Settings</button><button id="t-help">How to Play</button></div>
+  <div class="foot">by Alexandra - all art, sound and music made in code - v1.0</div></div>
+<div id="modal" class="modal panel hidden"></div><div id="ending" class="hidden"></div><div id="toasts"></div><div id="fade"></div>
+<script src="game.js"></script></body></html>
