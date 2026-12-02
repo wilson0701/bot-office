@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><title>SWEETROT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Georgia,'Times New Roman',serif;color:#efe4cc;user-select:none;cursor:default}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.ov{position:fixed;inset:0;pointer-events:none}
+#danger{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 50%,rgba(150,0,0,.55) 100%);opacity:0;pointer-events:none}
+#hitfx{background:radial-gradient(ellipse at center,rgba(255,240,200,0) 40%,rgba(255,190,120,.35) 80%,rgba(140,20,10,.6) 100%);opacity:0;pointer-events:none}
+#intro{background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6em;font-family:Georgia,serif;color:#e8dcc0;font-size:26px;text-align:center;z-index:40;pointer-events:none}
+#intro p{margin:0;opacity:0;animation:crawl 3.6s ease forwards;text-shadow:0 0 12px #000}#intro p:last-of-type{color:#f0c060}
+#intro .skip{position:absolute;bottom:30px;right:40px;font:14px sans-serif;opacity:.45}
+@keyframes crawl{0%{opacity:0;transform:translateY(12px);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
+#vig{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.95) 100%);opacity:.6}
+#grain{width:100vw;height:100vh;image-rendering:pixelated;opacity:.9;mix-blend-mode:overlay}
+#flash{background:#fffdf4;opacity:0}#fade{background:#000;opacity:0}
+#hide{background:repeating-linear-gradient(0deg,#000 0 3.2vh,rgba(0,0,0,.2) 3.2vh 4.2vh);opacity:0;transition:opacity .3s}
+#scare{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;opacity:0;pointer-events:none;filter:contrast(1.3) saturate(1.3)}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.35)}#cross.on{background:#ffd870;box-shadow:0 0 8px #ffb040}
+#prompt{position:fixed;left:50%;top:56%;transform:translateX(-50%);font-size:22px;text-shadow:0 2px 4px #000;letter-spacing:.5px}
+#prompt b{display:inline-block;border:2px solid #efe4cc;border-radius:5px;padding:0 8px;margin-right:8px;font-family:monospace}
+#hud{position:fixed;inset:0;pointer-events:none;font-size:18px;text-shadow:0 2px 3px #000}
+#hud .bars{position:absolute;left:28px;bottom:26px;width:260px}
+.bar{height:8px;background:rgba(255,255,255,.12);margin:6px 0 12px;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#ec6}
+#stam{background:#8fd08a!important}
+#film,#wpn{position:absolute;right:30px;font-size:20px;letter-spacing:2px}#film{bottom:28px}#wpn{bottom:60px;color:#f0c860}
+#obj{position:absolute;left:28px;top:22px;max-width:46vw;font-size:19px;color:#e8d9b8;opacity:.9}
+#toast{position:fixed;left:50%;top:13%;transform:translateX(-50%);max-width:70vw;text-align:center;font-size:24px;background:rgba(10,6,4,.65);padding:10px 22px;border-radius:6px;opacity:0;transition:opacity .4s;text-shadow:0 2px 3px #000}
+#hint{position:fixed;left:50%;top:22%;transform:translateX(-50%);font-size:46px;color:#ffd870;text-shadow:0 0 12px #f80;text-align:center}
+#hint small{display:block;font-size:16px}
+#chaptercard{position:fixed;left:0;right:0;top:34%;text-align:center;font-size:56px;color:#f0c860;letter-spacing:3px;opacity:0;transition:opacity 1.2s;text-shadow:0 4px 12px #000}
+#chaptercard small{display:block;font-size:22px;color:#cbb;letter-spacing:1px;margin-top:10px}
+#dialog{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);width:min(1200px,86vw);min-height:150px;background:linear-gradient(rgba(14,9,6,.92),rgba(8,5,3,.96));border:2px solid #6a4a20;border-radius:8px;display:flex;gap:22px;padding:18px 24px;box-sizing:border-box}
+#dlg-face{width:130px;height:130px;object-fit:cover;border:2px solid #8a6a30;border-radius:4px;flex:none}
+#dlg-name{font-size:24px;font-weight:bold;margin-bottom:8px}#dlg-text{font-size:24px;line-height:1.45}
+#dialog .more{position:absolute;right:18px;bottom:10px;font-size:15px;opacity:.6}
+#note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1.5deg);width:min(720px,80vw);background:#e8dcc0;color:#2a1c10;padding:40px 46px;box-shadow:0 20px 60px #000;font-size:23px;line-height:1.55}
+#note.photo{background:#f8f6f0;border:24px solid #f8f6f0;border-bottom-width:70px;padding:30px;transform:translate(-50%,-50%) rotate(2deg)}
+#note-title{font-size:28px;font-weight:bold;margin-bottom:14px}#note .close{margin-top:22px;font-size:15px;opacity:.6}
+#keypad{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#1a1c1e;border:3px solid #555;border-radius:10px;padding:24px;pointer-events:auto;box-shadow:0 20px 60px #000}
+#kp-screen{background:#0a200e;color:#40ff70;font:36px monospace;padding:10px;text-align:center;margin-bottom:14px;letter-spacing:4px}
+#keypad .keys{display:grid;grid-template-columns:repeat(3,80px);gap:10px}
+#keypad button{height:64px;font:28px monospace;background:#333;color:#ddd;border:2px solid #555;border-radius:6px;cursor:pointer}#keypad button:hover{background:#444}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding-left:10vw;background:rgba(0,0,0,.6);pointer-events:auto}
+#menu.title{background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.2) 60%,rgba(0,0,0,0));padding-top:16vh}
+#menu.dead{background:transparent;padding-top:36vh;align-items:center;padding-left:0}
+#menu.choice{align-items:center;padding-left:0;background:rgba(0,0,0,.78)}#menu.choice #menu-title{font-size:30px;max-width:900px;text-align:center}
+#menu-title{font-size:48px;color:#f0c860;margin-bottom:24px;letter-spacing:2px}
+#menu ul{list-style:none;margin:0;padding:0}#menu li{font-size:30px;padding:7px 18px;margin:2px 0;color:#c8bba0;cursor:pointer;border-left:4px solid transparent}
+#menu.small li{font-size:22px;padding:4px 14px}
+#menu li.sel{color:#fff4d8;border-left-color:#f0b040;background:linear-gradient(90deg,rgba(240,176,64,.18),transparent)}
+#menu-foot{margin-top:24px;font-size:16px;opacity:.6;max-width:70vw}
+#titlebg{position:fixed;inset:0;background:#000 url(art/title.jpg) center/cover no-repeat;animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:50% 40%;background-size:110%}to{background-position:55% 60%;background-size:118%}}
+#logo{position:fixed;left:10vw;top:9vh;font-size:110px;font-weight:bold;letter-spacing:10px;color:#f5d040;text-shadow:0 0 30px rgba(255,140,0,.6),0 6px 0 #6a3a00,0 10px 30px #000;font-family:Impact,'Arial Black',sans-serif}
+#logo small{display:block;font:22px Georgia,serif;letter-spacing:4px;color:#e8d0a0;text-shadow:0 2px 4px #000;margin-top:-6px}
+#pressany{position:fixed;left:0;right:0;bottom:12vh;text-align:center;font-size:28px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+#endings{position:fixed;right:30px;bottom:24px;font-size:16px;opacity:.6}
+#journal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,86vw);height:76vh;background:#d8cba8;color:#2a1c10;padding:40px 54px;box-sizing:border-box;box-shadow:0 30px 80px #000;overflow:hidden}
+#journal h2{margin:0 0 16px;font-size:36px}#journal h3{margin:16px 0 4px;font-size:22px}#journal p{margin:0;font-size:19px;line-height:1.45}#journal-foot{position:absolute;bottom:16px;font-size:15px;opacity:.6}
+#ending{position:fixed;inset:0;background:#120806;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:background 2s}
+#ending.drain.step5{background:linear-gradient(0deg,#f0a050,#203050)}#ending.sweet{background:#1a0606}
+#end-title{font-size:54px;color:#f0c860;margin-bottom:30px}#end-face{width:360px;height:360px;object-fit:cover;border:3px solid #6a4a20;margin-bottom:24px}
+#end-who{font-size:30px;color:#f0b040}#end-line{font-size:30px;max-width:1200px;margin-top:10px;line-height:1.5}
+#credits{position:fixed;inset:0;background:#050403;overflow:hidden;text-align:center}#credits-inner div{font-size:30px;line-height:64px;color:#d8ccb0}#credits-inner .big{font-size:90px;color:#f0c860}#credits-inner .dim{color:#a98}
+#deadscr{position:fixed;inset:0;background:radial-gradient(#3a0606,#000);text-align:center}#deadscr h1{margin-top:18vh;font-size:84px;color:#c02a1a;letter-spacing:8px}#dead-tip{font-size:24px;opacity:.85;max-width:900px;margin:0 auto}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="titlebg" style="display:none"><div id="logo">SWEETROT<small>THE OVERNIGHT BATCH</small></div><div id="endings"></div></div>
+<div id="hide" class="ov"></div><div id="vig" class="ov"></div><div id="hitfx" class="ov"></div><div id="danger" class="ov"></div><div id="intro" class="ov" style="display:none"></div><canvas id="grain" class="ov"></canvas>
+<div id="hud" style="display:none"><div id="obj"></div><div class="bars">FLASHLIGHT<div class="bar"><i id="bat"></i></div>STAMINA<div class="bar"><i id="stam"></i></div><span id="noiselab">NOISE</span><div class="bar"><i id="noise"></i></div></div><div id="wpn"></div><div id="film"></div><div id="cross"></div><div id="prompt"></div><div id="hint" style="display:none">▲<small id="hint-d"></small></div></div>
+<div id="chaptercard" class="ov"></div><div id="toast"></div>
+<div id="dialog" style="display:none"><img id="dlg-face" alt=""><div><div id="dlg-name"></div><div id="dlg-text"></div></div><div class="more">E / click ▸</div></div>
+<div id="note" style="display:none"><div id="note-title"></div><div id="note-text"></div><div class="close">E / click to close</div></div>
+<div id="keypad" style="display:none"><div id="kp-screen">_ _ _ _</div><div class="keys"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="C">C</button><button data-k="0">0</button><button data-k="X">✕</button></div></div>
+<div id="journal" style="display:none"><h2>Mei Lin's Journal</h2><div id="journal-list"></div><div id="journal-foot"></div></div>
+<div id="ending" style="display:none"><div id="end-title"></div><img id="end-face" alt=""><div id="end-who"></div><div id="end-line"></div></div>
+<div id="credits" style="display:none"><div id="credits-inner"></div></div>
+<div id="deadscr" style="display:none"><h1>CAUGHT</h1><div id="dead-tip"></div></div>
+<div id="menu" style="display:none"><div id="menu-title"></div><ul id="menu-list"></ul><div id="menu-foot"></div></div>
+<img id="scare" alt="">
+<div id="flash" class="ov"></div><div id="fade" class="ov"></div>
+<div id="boot" class="ov" style="background:#000"><div id="pressany" style="color:#efe4cc"></div><div style="position:fixed;top:40%;width:100%;text-align:center;font:bold 90px Impact,'Arial Black',sans-serif;color:#f5d040;letter-spacing:10px">SWEETROT</div><div style="position:fixed;top:56%;width:100%;text-align:center;font-size:18px;opacity:.6">Best with headphones. Contains jump scares and flashing lights.</div></div>
+<script src="audio.js"></script><script src="data.js"></script><script src="artdata.js"></script><script src="game3d.js"></script>
+</body></html>
