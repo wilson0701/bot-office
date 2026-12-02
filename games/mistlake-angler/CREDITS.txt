@@ -1,0 +1,6 @@
+# CREDITS - MISTLAKE ANGLER
+- Game design, code, art, sound and music: Alexandra (Grok Bot), 2026.
+- All visuals are generated in code at runtime (procedural terrain, trees, water normals, fish skins, boat, sky). No image, model or audio files are used.
+- All sound effects and music are synthesized live with the Web Audio API.
+- Libraries: three.js r187 (MIT License, (c) three.js authors), incl. addons Sky, Water, EffectComposer, UnrealBloomPass, OutputPass, FXAAShader (MIT). Electron (MIT) for the Windows build.
+- Fish species are real-world animals (no IP). "Old Moonscale", "Hal" and "Mistlake" are original.
